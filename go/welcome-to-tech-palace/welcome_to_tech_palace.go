@@ -1,6 +1,7 @@
 package techpalace
 
 import (
+	"fmt"
 	"strings"
 )
 
@@ -12,14 +13,11 @@ func WelcomeMessage(customer string) string {
 // AddBorder adds a border to a welcome message.
 func AddBorder(welcomeMsg string, numStarsPerLine int) string {
 	asteriskRow := strings.Repeat("*", numStarsPerLine)
-	text := asteriskRow + "\n" + welcomeMsg + "\n" + asteriskRow
-	return text
+	return fmt.Sprint(asteriskRow, "\n", welcomeMsg, "\n", asteriskRow)
 }
 
 // CleanupMessage cleans up an old marketing message.
 func CleanupMessage(oldMsg string) string {
 	var text string = strings.ReplaceAll(oldMsg, "*", "")
-	text = strings.ReplaceAll(text, "\n", "")
-	text = strings.TrimSpace(text)
-	return text
+	return strings.TrimSpace(text)
 }
